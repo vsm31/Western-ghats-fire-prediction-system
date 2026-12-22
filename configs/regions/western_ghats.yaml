@@ -1,0 +1,105 @@
+# Western Ghats Region Configuration File
+# Modifying this file or adding another region file in this directory enables
+# zero-code-change multi-region scalability.
+
+region:
+  id: "western_ghats"
+  name: "Western Ghats of India"
+  description: "UNESCO World Heritage biodiversity hotspot along the western coast of India"
+  
+  # Geographic bounding box (lon_min, lat_min, lon_max, lat_max)
+  # Acts ONLY as a coarse query filter; all data is strictly clipped to the polygon.
+  bbox: [72.5, 8.0, 77.8, 21.5]
+  
+  # Coordinate Reference Systems
+  crs_projected: "EPSG:32643"  # UTM Zone 43N equal-area metric projection for 1km grid
+  crs_geographic: "EPSG:4326"   # WGS84 geographic for GeoJSON / Leaflet
+  
+  # Grid configuration
+  grid:
+    resolution_meters: 1000     # 1 km x 1 km regular grid
+    cell_prefix: "WG"
+  
+  # Polygon boundary source
+  boundary:
+    source_type: "earth_engine" # or "geojson_override" / "shapefile_override"
+    ee_asset: "RESOLVE/ECOREGIONS/2017"
+    ecoregion_field: "ECO_NAME"
+    ecoregions:
+      - "South Western Ghats montane rain forests"
+      - "North Western Ghats montane rain forests"
+      - "South Western Ghats moist deciduous forests"
+      - "North Western Ghats moist deciduous forests"
+    # Note: "Malabar Coast moist forests" is excluded to avoid high coastal non-forest false positives.
+    # Can be added here without code changes.
+    polygon_override_path: null # e.g. "data/raw/boundaries/custom_western_ghats.geojson"
+    local_cache_path: "data/interim/western_ghats_boundary.geojson"
+    grid_cache_path: "data/interim/western_ghats_grid.parquet"
+    grid_geojson_cache_path: "data/interim/western_ghats_grid.geojson"
+
+  # Fire season definitions
+  fire_season:
+    all_months: [12, 1, 2, 3, 4, 5] # December to May
+    peak_months: [2, 3, 4]           # February to April
+    off_season_months: [6, 7, 8, 9, 10, 11]
+
+  # Alert threshold parameters
+  alert_thresholds:
+    medium: 0.40
+    high: 0.65
+    extreme: 0.85
+    hysteresis_hours: 24
+
+  # Administrative districts for alert routing, filtering, and dashboard focus
+  priority_districts:
+    Maharashtra:
+      - "Thane"
+      - "Raigad"
+      - "Palghar"
+      - "Pune"
+      - "Nashik"
+      - "Satara"
+      - "Kolhapur"
+      - "Ratnagiri"
+      - "Sindhudurg"
+      - "Ahmednagar"
+    Goa:
+      - "North Goa"
+      - "South Goa"
+    Karnataka:
+      - "Belgaum"
+      - "Uttara Kannada"
+      - "Shimoga"
+      - "Chikmagalur"
+      - "Kodagu"
+      - "Hassan"
+      - "Mysore"
+      - "Chamarajanagar"
+      - "Dakshina Kannada"
+      - "Udupi"
+    Kerala:
+      - "Wayanad"
+      - "Idukki"
+      - "Palakkad"
+      - "Kannur"
+      - "Kozhikode"
+      - "Malappuram"
+      - "Thrissur"
+      - "Ernakulam"
+      - "Kottayam"
+      - "Pathanamthitta"
+      - "Kollam"
+      - "Thiruvananthapuram"
+    Tamil Nadu:
+      - "Nilgiris"
+      - "Coimbatore"
+      - "Theni"
+      - "Dindigul"
+      - "Tiruppur"
+      - "Tenkasi"
+      - "Tirunelveli"
+      - "Kanyakumari"
+    Gujarat:
+      - "Dang"
+      - "Valsad"
+      - "Navsari"

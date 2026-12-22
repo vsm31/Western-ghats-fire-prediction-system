@@ -1,0 +1,441 @@
+{
+  "model_version": "20260928_213354",
+  "region_id": "western_ghats",
+  "model_type": "lightgbm",
+  "calibration_method": "isotonic",
+  "training_start": "2024-03-01",
+  "training_end": "2024-03-10",
+  "feature_names": [
+    "elevation",
+    "slope",
+    "aspect_northness",
+    "aspect_eastness",
+    "forest_fraction",
+    "crop_fraction",
+    "builtup_fraction",
+    "tree_cover_pct",
+    "dist_roads_km",
+    "dist_settlement_km",
+    "population_density",
+    "is_protected_area",
+    "temp_lag1",
+    "precip_lag1",
+    "wind_lag1",
+    "vpd_lag1",
+    "soil_moisture_lag1",
+    "roll_precip_7d",
+    "roll_precip_14d",
+    "roll_precip_30d",
+    "roll_max_temp_7d",
+    "days_since_rain",
+    "nesterov_index",
+    "ndvi",
+    "ndvi_anomaly",
+    "ndwi",
+    "month",
+    "day_of_year",
+    "is_fire_season",
+    "is_peak_fire_season"
+  ],
+  "evaluation_metrics": {
+    "total_samples": 10926,
+    "positive_count": 194,
+    "positive_rate_pct": 1.7756,
+    "pr_auc": 0.1002,
+    "roc_auc": 0.8334,
+    "brier_score": 0.0165,
+    "recall_at_70_precision": 0.0,
+    "threshold_metrics": {
+      "medium": {
+        "threshold": 0.4,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "alert_count": 0,
+        "alert_rate_pct": 0.0
+      },
+      "high": {
+        "threshold": 0.65,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "alert_count": 0,
+        "alert_rate_pct": 0.0
+      },
+      "extreme": {
+        "threshold": 0.85,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "alert_count": 0,
+        "alert_rate_pct": 0.0
+      },
+      "hysteresis_hours": {
+        "threshold": 24,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "alert_count": 0,
+        "alert_rate_pct": 0.0
+      }
+    },
+    "calibration": {
+      "bin_pred_probs": [
+        0.0178
+      ],
+      "bin_true_probs": [
+        0.0178
+      ]
+    },
+    "fire_season_metrics": {
+      "pr_auc": 0.1002,
+      "roc_auc": 0.8334,
+      "brier_score": 0.0165,
+      "samples": 10926,
+      "positives": 194
+    },
+    "state_metrics": {
+      "Goa": {
+        "pr_auc": 0.6855,
+        "roc_auc": 0.955,
+        "positives": 3,
+        "total": 240
+      },
+      "Gujarat": {
+        "pr_auc": 0.0477,
+        "roc_auc": 0.6942,
+        "positives": 5,
+        "total": 912
+      },
+      "Karnataka": {
+        "pr_auc": 0.0348,
+        "roc_auc": 0.7501,
+        "positives": 15,
+        "total": 3538
+      },
+      "Kerala": {
+        "pr_auc": 0.016,
+        "roc_auc": 0.6274,
+        "positives": 13,
+        "total": 2422
+      },
+      "Maharashtra": {
+        "pr_auc": 0.1227,
+        "roc_auc": 0.7071,
+        "positives": 154,
+        "total": 2766
+      },
+      "Tamil Nadu": {
+        "pr_auc": 0.0095,
+        "roc_auc": 0.6898,
+        "positives": 4,
+        "total": 1048
+      }
+    },
+    "spatial_block_cv": {
+      "holdout_districts": [
+        "Wayanad",
+        "Nilgiris",
+        "Kolhapur",
+        "Pune",
+        "Idukki"
+      ],
+      "mean_pr_auc": 0.0232,
+      "mean_roc_auc": 0.5307,
+      "mean_brier_score": 0.0196,
+      "folds": {
+        "Wayanad": {
+          "total_samples": 1830,
+          "positive_count": 8,
+          "positive_rate_pct": 0.4372,
+          "pr_auc": 0.005,
+          "roc_auc": 0.4866,
+          "brier_score": 0.0044,
+          "recall_at_70_precision": 0.0,
+          "threshold_metrics": {
+            "medium": {
+              "threshold": 0.4,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "alert_count": 0,
+              "alert_rate_pct": 0.0
+            },
+            "high": {
+              "threshold": 0.65,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "alert_count": 0,
+              "alert_rate_pct": 0.0
+            },
+            "extreme": {
+              "threshold": 0.85,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "alert_count": 0,
+              "alert_rate_pct": 0.0
+            }
+          },
+          "calibration": {
+            "bin_pred_probs": [
+              0.0088
+            ],
+            "bin_true_probs": [
+              0.0044
+            ]
+          },
+          "fire_season_metrics": {
+            "pr_auc": 0.005,
+            "roc_auc": 0.4866,
+            "brier_score": 0.0044,
+            "samples": 1830,
+            "positives": 8
+          },
+          "state_metrics": {
+            "Kerala": {
+              "pr_auc": 0.005,
+              "roc_auc": 0.4866,
+              "positives": 8,
+              "total": 1830
+            }
+          }
+        },
+        "Nilgiris": {
+          "total_samples": 4220,
+          "positive_count": 20,
+          "positive_rate_pct": 0.4739,
+          "pr_auc": 0.0074,
+          "roc_auc": 0.5638,
+          "brier_score": 0.0048,
+          "recall_at_70_precision": 0.0,
+          "threshold_metrics": {
+            "medium": {
+              "threshold": 0.4,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "alert_count": 0,
+              "alert_rate_pct": 0.0
+            },
+            "high": {
+              "threshold": 0.65,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "alert_count": 0,
+              "alert_rate_pct": 0.0
+            },
+            "extreme": {
+              "threshold": 0.85,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "alert_count": 0,
+              "alert_rate_pct": 0.0
+            }
+          },
+          "calibration": {
+            "bin_pred_probs": [
+              0.011
+            ],
+            "bin_true_probs": [
+              0.0047
+            ]
+          },
+          "fire_season_metrics": {
+            "pr_auc": 0.0074,
+            "roc_auc": 0.5638,
+            "brier_score": 0.0048,
+            "samples": 4220,
+            "positives": 20
+          },
+          "state_metrics": {
+            "Tamil Nadu": {
+              "pr_auc": 0.0074,
+              "roc_auc": 0.5638,
+              "positives": 20,
+              "total": 4220
+            }
+          }
+        },
+        "Kolhapur": {
+          "total_samples": 8050,
+          "positive_count": 318,
+          "positive_rate_pct": 3.9503,
+          "pr_auc": 0.0532,
+          "roc_auc": 0.5945,
+          "brier_score": 0.0386,
+          "recall_at_70_precision": 0.0,
+          "threshold_metrics": {
+            "medium": {
+              "threshold": 0.4,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "alert_count": 0,
+              "alert_rate_pct": 0.0
+            },
+            "high": {
+              "threshold": 0.65,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "alert_count": 0,
+              "alert_rate_pct": 0.0
+            },
+            "extreme": {
+              "threshold": 0.85,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "alert_count": 0,
+              "alert_rate_pct": 0.0
+            }
+          },
+          "calibration": {
+            "bin_pred_probs": [
+              0.0131
+            ],
+            "bin_true_probs": [
+              0.0395
+            ]
+          },
+          "fire_season_metrics": {
+            "pr_auc": 0.0532,
+            "roc_auc": 0.5945,
+            "brier_score": 0.0386,
+            "samples": 8050,
+            "positives": 318
+          },
+          "state_metrics": {
+            "Maharashtra": {
+              "pr_auc": 0.0532,
+              "roc_auc": 0.5945,
+              "positives": 318,
+              "total": 8050
+            }
+          }
+        },
+        "Pune": {
+          "total_samples": 2340,
+          "positive_count": 100,
+          "positive_rate_pct": 4.2735,
+          "pr_auc": 0.0394,
+          "roc_auc": 0.4757,
+          "brier_score": 0.041,
+          "recall_at_70_precision": 0.0,
+          "threshold_metrics": {
+            "medium": {
+              "threshold": 0.4,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "alert_count": 0,
+              "alert_rate_pct": 0.0
+            },
+            "high": {
+              "threshold": 0.65,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "alert_count": 0,
+              "alert_rate_pct": 0.0
+            },
+            "extreme": {
+              "threshold": 0.85,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "alert_count": 0,
+              "alert_rate_pct": 0.0
+            }
+          },
+          "calibration": {
+            "bin_pred_probs": [
+              0.0367
+            ],
+            "bin_true_probs": [
+              0.0427
+            ]
+          },
+          "fire_season_metrics": {
+            "pr_auc": 0.0394,
+            "roc_auc": 0.4757,
+            "brier_score": 0.041,
+            "samples": 2340,
+            "positives": 100
+          },
+          "state_metrics": {
+            "Maharashtra": {
+              "pr_auc": 0.0394,
+              "roc_auc": 0.4757,
+              "positives": 100,
+              "total": 2340
+            }
+          }
+        },
+        "Idukki": {
+          "total_samples": 7690,
+          "positive_count": 73,
+          "positive_rate_pct": 0.9493,
+          "pr_auc": 0.011,
+          "roc_auc": 0.5329,
+          "brier_score": 0.0094,
+          "recall_at_70_precision": 0.0,
+          "threshold_metrics": {
+            "medium": {
+              "threshold": 0.4,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "alert_count": 0,
+              "alert_rate_pct": 0.0
+            },
+            "high": {
+              "threshold": 0.65,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "alert_count": 0,
+              "alert_rate_pct": 0.0
+            },
+            "extreme": {
+              "threshold": 0.85,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "alert_count": 0,
+              "alert_rate_pct": 0.0
+            }
+          },
+          "calibration": {
+            "bin_pred_probs": [
+              0.0094
+            ],
+            "bin_true_probs": [
+              0.0095
+            ]
+          },
+          "fire_season_metrics": {
+            "pr_auc": 0.011,
+            "roc_auc": 0.5329,
+            "brier_score": 0.0094,
+            "samples": 7690,
+            "positives": 73
+          },
+          "state_metrics": {
+            "Kerala": {
+              "pr_auc": 0.011,
+              "roc_auc": 0.5329,
+              "positives": 73,
+              "total": 7690
+            }
+          }
+        }
+      }
+    }
+  },
+  "saved_at": "2026-09-28T21:33:54.344444"
+}

@@ -1,0 +1,100 @@
+{
+  "region_id": "western_ghats",
+  "grid_cell_count": 125058,
+  "containment": {
+    "pass": true,
+    "grid": {
+      "dataset": "grid_cells",
+      "total_records": 125058,
+      "inside_count": 125058,
+      "outside_count": 0,
+      "containment_pct": 100.0,
+      "pass": true
+    },
+    "firms": {
+      "dataset": "firms_active_fires",
+      "total_records": 1293,
+      "inside_count": 1293,
+      "outside_count": 0,
+      "containment_pct": 100.0,
+      "pass": true
+    }
+  },
+  "missing_values": {
+    "pass": true,
+    "static": {
+      "dataset": "static_features",
+      "total_rows": 5463,
+      "column_stats": {
+        "cell_id": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "elevation": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "slope": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "aspect": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "aspect_northness": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "aspect_eastness": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "forest_fraction": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "crop_fraction": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "builtup_fraction": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "tree_cover_pct": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "dist_roads_km": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "dist_settlement_km": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "population_density": {
+          "null_count": 0,
+          "null_pct": 0.0
+        },
+        "is_protected_area": {
+          "null_count": 0,
+          "null_pct": 0.0
+        }
+      },
+      "pass": true
+    }
+  },
+  "date_and_balance": {
+    "start_date": "2024-03-01",
+    "end_date": "2024-03-10",
+    "total_calendar_days": 10,
+    "unique_fire_dates": 10,
+    "total_fire_detections": 1293,
+    "total_cell_days_evaluated": 1250580,
+    "natural_positive_rate_pct": 0.1034,
+    "rarity_description": "Positive fire occurrence is ~0.103% of all cell-days (extreme class imbalance expected)."
+  },
+  "overall_pass": true
+}

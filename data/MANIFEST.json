@@ -1,0 +1,97 @@
+{
+  "project": "western_ghats_forest_fire_system",
+  "version": "1.0.0",
+  "created_at": "2026-09-28T21:11:00+05:30",
+  "updated_at": "2026-09-28T21:30:40.650939",
+  "datasets": {
+    "boundary": {
+      "region_id": "western_ghats",
+      "path": "data/interim/western_ghats_boundary.geojson",
+      "updated_at": "2026-09-28T21:28:08.701476"
+    },
+    "grid": {
+      "region_id": "western_ghats",
+      "path": "data/interim/western_ghats_grid.parquet",
+      "resolution_meters": 1000,
+      "cell_count": 125058,
+      "updated_at": "2026-09-28T21:28:08.701486"
+    },
+    "firms": {
+      "region_id": "western_ghats",
+      "source": "auto",
+      "start_date": "2024-03-01",
+      "end_date": "2024-03-10",
+      "filtered_record_count": 1293,
+      "processed_path": "data\\processed\\firms_western_ghats_auto_2024-03-01_2024-03-10.parquet",
+      "updated_at": "2026-09-28T21:24:06.239748"
+    },
+    "gee": {},
+    "feature_table": {
+      "region_id": "western_ghats",
+      "path": "data\\processed\\feature_table",
+      "total_rows": 54630,
+      "positive_labels": 784,
+      "years": [
+        2024
+      ],
+      "feature_columns": [
+        "elevation",
+        "slope",
+        "aspect_northness",
+        "aspect_eastness",
+        "forest_fraction",
+        "crop_fraction",
+        "builtup_fraction",
+        "tree_cover_pct",
+        "dist_roads_km",
+        "dist_settlement_km",
+        "population_density",
+        "is_protected_area",
+        "temp_lag1",
+        "precip_lag1",
+        "wind_lag1",
+        "vpd_lag1",
+        "soil_moisture_lag1",
+        "roll_precip_7d",
+        "roll_precip_14d",
+        "roll_precip_30d",
+        "roll_max_temp_7d",
+        "days_since_rain",
+        "nesterov_index",
+        "ndvi",
+        "ndvi_anomaly",
+        "ndwi",
+        "month",
+        "day_of_year",
+        "is_fire_season",
+        "is_peak_fire_season"
+      ],
+      "updated_at": "2026-09-28T21:30:40.650948"
+    },
+    "gee_static": {
+      "region_id": "western_ghats",
+      "processed_path": "data\\processed\\static_features_western_ghats.parquet",
+      "updated_at": "2026-09-28T21:28:26.960259"
+    }
+  },
+  "models": {
+    "western_ghats_20260928_213354": {
+      "path": "models\\model_western_ghats_20260928_213354",
+      "metrics": {
+        "pr_auc": 0.1002,
+        "roc_auc": 0.8334,
+        "brier_score": 0.0165
+      },
+      "updated_at": "2026-09-28T21:33:54.412217"
+    },
+    "test_region_test_v1": {
+      "path": "C:\\Users\\mohit\\AppData\\Local\\Temp\\pytest-of-mohit\\pytest-5\\test_model_registry_save_load0\\model_test_region_test_v1",
+      "metrics": {
+        "pr_auc": 0.85,
+        "roc_auc": 0.92,
+        "brier_score": 0.02
+      },
+      "updated_at": "2026-10-17T06:41:39.020027"
+    }
+  }
+}
